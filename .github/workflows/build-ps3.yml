@@ -27,6 +27,7 @@ jobs:
           git clone --depth 1 https://github.com/ps3dev/ps3dev.git "$HOME/ps3dev-src"
           export PS3DEV="$HOME/ps3dev"
           export PSL1GHT="$PS3DEV"
+          export LOCAL_TOOLCHAIN_BUILD=1
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
           cd "$HOME/ps3dev-src"
           ./build-all.sh 2>&1 | tee "$GITHUB_WORKSPACE/ps3dev-build.log"
