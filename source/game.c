@@ -4,6 +4,7 @@ void game_init(DriveGame *game)
 {
     vehicle_init(&game->vehicle);
     anomaly_init(&game->anomaly);
+    state_init(&game->state);
     game->time_of_day = 0.38f;
     game->frame = 0;
 }

@@ -3,10 +3,12 @@
 
 #include "vehicle.h"
 #include "anomaly.h"
+#include "state.h"
 
 typedef struct DriveGame {
     Vehicle vehicle;
     AnomalyField anomaly;
+    StateMachine state;
     float time_of_day;
     unsigned long frame;
 } DriveGame;

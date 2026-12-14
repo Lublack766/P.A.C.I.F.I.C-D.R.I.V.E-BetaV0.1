@@ -37,6 +37,12 @@ int main(void)
 
     while (running) {
         input_poll(&input);
+        if (input.repair && game.state.current == STATE_TITLE) {
+            state_request(&game.state, STATE_GARAGE);
+        } else if (input.throttle > 0.05f && game.state.current == STATE_GARAGE) {
+            state_request(&game.state, STATE_EXPEDITION);
+        }
+        state_apply(&game.state);
         game_update(&game, &input, 1.0f / 60.0f);
         sysUtilCheckCallback();
         usleep(16666);
