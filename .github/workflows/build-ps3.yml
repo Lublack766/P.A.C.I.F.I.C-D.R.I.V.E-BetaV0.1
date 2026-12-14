@@ -16,8 +16,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y autoconf automake bison flex gcc g++ libelf-dev make \
-            texinfo libncurses5-dev patch python3 subversion wget zlib1g-dev \
-            libtool libtool-bin bzip2 libgmp3-dev pkg-config libssl-dev clang
+            texinfo libncurses5-dev patch python3 python-is-python3 subversion wget \
+            zlib1g-dev libtool libtool-bin bzip2 libgmp3-dev pkg-config libssl-dev \
+            clang ca-certificates curl xz-utils
 
       - name: Build PS3DEV and PSL1GHT
         run: |
