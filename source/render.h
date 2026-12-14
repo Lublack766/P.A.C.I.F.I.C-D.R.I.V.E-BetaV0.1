@@ -12,4 +12,5 @@ typedef struct RenderFrame {
     HudData hud;
 } RenderFrame;
 void render_build_frame(RenderFrame *frame, const Camera *camera, const World *world, const HudData *hud, float anomaly_glow);
+unsigned int render_clear_color(const RenderFrame *frame);
 #endif
