@@ -1,5 +1,5 @@
 TARGET = DRIVEPACIFIC
-OFILES = source/main.o source/game.o source/vehicle.o source/anomaly.o source/input.o source/state.o
+OFILES = source/main.o source/game.o source/vehicle.o source/anomaly.o source/input.o source/state.o source/garage.o
 
 CFLAGS = -I$(PS3DEV)/ppu/include -std=gnu99 -Wall -O2
 LDFLAGS =
