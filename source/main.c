@@ -4,6 +4,7 @@
 #include <sys/process.h>
 #include <sysutil/sysutil.h>
 #include "game.h"
+#include "input.h"
 
 static volatile int running = 1;
 
@@ -24,6 +25,7 @@ int main(void)
     VehicleInput input;
 
     sysUtilRegisterCallback(SYSUTIL_EVENT_SLOT0, on_exit, NULL);
+    input_init();
     game_init(&game);
 
     /*
@@ -34,14 +36,13 @@ int main(void)
     printf("PS3 native bootstrap online\n");
 
     while (running) {
-        input.throttle = 0.0f;
-        input.brake = 0.0f;
-        input.steering = 0.0f;
-        input.repair = 0;
+        input_poll(&input);
         game_update(&game, &input, 1.0f / 60.0f);
         sysUtilCheckCallback();
         usleep(16666);
     }
+
+    input_shutdown();
 
     return 0;
 }
