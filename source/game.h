@@ -10,6 +10,7 @@
 #include "camera.h"
 #include "hud.h"
 #include "salvage.h"
+#include "render.h"
 
 typedef struct DriveGame {
     Vehicle vehicle;
@@ -21,6 +22,7 @@ typedef struct DriveGame {
     Camera camera;
     HudData hud;
     SalvageNode salvage[3];
+    RenderFrame render_frame;
     float time_of_day;
     unsigned long frame;
 } DriveGame;

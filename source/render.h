@@ -1,0 +1,15 @@
+#ifndef DRIVE_RENDER_H
+#define DRIVE_RENDER_H
+#include "camera.h"
+#include "world.h"
+#include "hud.h"
+typedef struct RenderFrame {
+    Camera camera;
+    float sun_angle;
+    float cloud_cover;
+    float moon_visibility;
+    float anomaly_glow;
+    HudData hud;
+} RenderFrame;
+void render_build_frame(RenderFrame *frame, const Camera *camera, const World *world, const HudData *hud, float anomaly_glow);
+#endif

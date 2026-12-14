@@ -38,6 +38,8 @@ void game_update(DriveGame *game, const VehicleInput *input, float dt)
                game->vehicle.engine_health, game->vehicle.body_health,
                game->anomaly.intensity, game->mission.status,
                game->garage.scrap);
+    render_build_frame(&game->render_frame, &game->camera, &game->world,
+                       &game->hud, game->anomaly.intensity);
     game->time_of_day += dt * 0.002f;
     if (game->time_of_day >= 1.0f) game->time_of_day -= 1.0f;
     game->frame++;
