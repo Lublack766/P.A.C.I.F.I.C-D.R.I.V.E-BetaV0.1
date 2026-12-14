@@ -1,0 +1,42 @@
+name: Build PS3 homebrew
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'drive-pacific/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PS3DEV dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake bison flex gcc g++ libelf-dev make \
+            texinfo libncurses5-dev patch python3 subversion wget zlib1g-dev \
+            libtool libtool-bin bzip2 libgmp3-dev pkg-config libssl-dev clang
+
+      - name: Build PS3DEV and PSL1GHT
+        run: |
+          git clone --depth 1 https://github.com/ps3dev/ps3dev.git "$HOME/ps3dev-src"
+          export PS3DEV="$HOME/ps3dev"
+          export PSL1GHT="$PS3DEV"
+          export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
+          cd "$HOME/ps3dev-src"
+          ./build-all.sh
+          echo "PS3DEV=$PS3DEV" >> "$GITHUB_ENV"
+          echo "PSL1GHT=$PSL1GHT" >> "$GITHUB_ENV"
+          echo "PATH=$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH" >> "$GITHUB_ENV"
+
+      - name: Build project package
+        working-directory: drive-pacific
+        run: make pkg
+
+      - name: Upload PKG
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-pacific-ps3
+          path: drive-pacific/*.pkg
