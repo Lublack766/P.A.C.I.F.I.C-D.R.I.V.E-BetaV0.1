@@ -9,6 +9,9 @@ void game_init(DriveGame *game)
     world_init(&game->world);
     mission_init(&game->mission);
     camera_init(&game->camera);
+    salvage_init(&game->salvage[0], 120.0f, 8);
+    salvage_init(&game->salvage[1], 330.0f, 14);
+    salvage_init(&game->salvage[2], 520.0f, 22);
     game->time_of_day = 0.38f;
     game->frame = 0;
 }
@@ -17,6 +20,16 @@ void game_update(DriveGame *game, const VehicleInput *input, float dt)
 {
     vehicle_update(&game->vehicle, input, dt);
     anomaly_update(&game->anomaly, game->vehicle.distance, dt);
+    if (game->anomaly.active) {
+        vehicle_apply_damage(&game->vehicle, game->anomaly.intensity * dt * 0.012f,
+                             game->anomaly.intensity * dt * 0.020f);
+    }
+    {
+        int i;
+        for (i = 0; i < 3; i++) {
+            game->garage.scrap += salvage_try_collect(&game->salvage[i], game->vehicle.distance);
+        }
+    }
     world_update(&game->world, game->vehicle.distance, dt);
     mission_update(&game->mission, game->vehicle.distance, game->vehicle.body_health);
     camera_update(&game->camera, game->vehicle.speed, game->vehicle.steering,

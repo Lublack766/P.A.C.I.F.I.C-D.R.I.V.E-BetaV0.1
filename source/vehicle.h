@@ -20,5 +20,6 @@ typedef struct VehicleInput {
 
 void vehicle_init(Vehicle *vehicle);
 void vehicle_update(Vehicle *vehicle, const VehicleInput *input, float dt);
+void vehicle_apply_damage(Vehicle *vehicle, float engine_damage, float body_damage);
 
 #endif

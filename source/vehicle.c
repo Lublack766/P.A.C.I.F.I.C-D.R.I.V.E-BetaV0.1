@@ -7,6 +7,12 @@ static float clampf(float value, float low, float high)
     return value;
 }
 
+void vehicle_apply_damage(Vehicle *vehicle, float engine_damage, float body_damage)
+{
+    vehicle->engine_health = clampf(vehicle->engine_health - engine_damage, 0.0f, 1.0f);
+    vehicle->body_health = clampf(vehicle->body_health - body_damage, 0.0f, 1.0f);
+}
+
 void vehicle_init(Vehicle *vehicle)
 {
     vehicle->speed = 0.0f;
