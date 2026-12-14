@@ -3,6 +3,7 @@
 #include <ppu-types.h>
 #include <sys/process.h>
 #include <sysutil/sysutil.h>
+#include "game.h"
 
 static volatile int running = 1;
 
@@ -19,7 +20,11 @@ static void on_exit(u64 status, u64 param, void *userdata)
 
 int main(void)
 {
+    DriveGame game;
+    VehicleInput input;
+
     sysUtilRegisterCallback(SYSUTIL_EVENT_SLOT0, on_exit, NULL);
+    game_init(&game);
 
     /*
      * Núcleo inicial de la aplicación PS3. Los módulos de vídeo RSX, mando,
@@ -29,6 +34,11 @@ int main(void)
     printf("PS3 native bootstrap online\n");
 
     while (running) {
+        input.throttle = 0.0f;
+        input.brake = 0.0f;
+        input.steering = 0.0f;
+        input.repair = 0;
+        game_update(&game, &input, 1.0f / 60.0f);
         sysUtilCheckCallback();
         usleep(16666);
     }

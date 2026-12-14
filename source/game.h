@@ -1,0 +1,17 @@
+#ifndef DRIVE_GAME_H
+#define DRIVE_GAME_H
+
+#include "vehicle.h"
+#include "anomaly.h"
+
+typedef struct DriveGame {
+    Vehicle vehicle;
+    AnomalyField anomaly;
+    float time_of_day;
+    unsigned long frame;
+} DriveGame;
+
+void game_init(DriveGame *game);
+void game_update(DriveGame *game, const VehicleInput *input, float dt);
+
+#endif
