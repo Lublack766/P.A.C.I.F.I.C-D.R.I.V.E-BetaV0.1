@@ -6,7 +6,7 @@ LDFLAGS =
 
 BUILDDIR = build
 PKGFILES = data
-TITLE = D.R.I.V.E P.A.C.I.F.I.C BetaV01
+TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.2
 APPID = DPB000001
 
 include $(PSL1GHT)/ppu_rules

@@ -1,4 +1,4 @@
-# D.R.I.V.E P.A.C.I.F.I.C — PS3 native project
+# D.R.I.V.E P.A.C.I.F.I.C — V0.2
 
 Proyecto original de supervivencia y conducción para PlayStation 3, escrito para
 PSL1GHT/PS3DEV. La primera entrega técnica será una escena de conducción con
@@ -16,8 +16,9 @@ make pkg
 
 El paquete resultante será `DRIVEPACIFIC.pkg`.
 
-## Estado
+## Estado V0.2
 
-Esta carpeta contiene la base nativa y el primer bucle de aplicación. La
-renderización RSX, los recursos artísticos, el audio y la física se integrarán
-por módulos para respetar memoria y rendimiento de PS3.
+Esta versión añade el bucle de simulación nativo, el modelo de vehículo con
+daños, combustible y reparación, y el primer sistema de anomalías. La
+renderización RSX, los recursos artísticos, el audio y la física avanzada se
+integrarán por módulos para respetar memoria y rendimiento de PS3.
