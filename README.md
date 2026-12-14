@@ -1,4 +1,4 @@
-# D.R.I.V.E P.A.C.I.F.I.C — V0.4
+# D.R.I.V.E P.A.C.I.F.I.C — V0.5
 
 Proyecto original de supervivencia y conducción para PlayStation 3, escrito para
 PSL1GHT/PS3DEV. La primera entrega técnica será una escena de conducción con
@@ -16,7 +16,7 @@ make pkg
 
 El paquete resultante será `DRIVEPACIFIC.pkg`.
 
-## Estado V0.4
+## Estado V0.5
 
 Esta versión añade el bucle de simulación nativo, el modelo de vehículo con
 daños, combustible y reparación, y el primer sistema de anomalías. La
@@ -25,3 +25,5 @@ integrarán por módulos para respetar memoria y rendimiento de PS3. V0.3 añade
 lectura nativa de dos puertos de mando y control del vehículo con el primer
 mando. V0.4 añade el estado del mundo para carretera, clima, cobertura de
 nubes, posición solar y visibilidad lunar, listo para conectarse al renderer.
+V0.5 añade la primera misión de expedición con objetivo, recompensa y estados
+de éxito o fracaso.

@@ -41,6 +41,7 @@ int main(void)
             state_request(&game.state, STATE_GARAGE);
         } else if (input.throttle > 0.05f && game.state.current == STATE_GARAGE) {
             state_request(&game.state, STATE_EXPEDITION);
+            mission_start(&game.mission);
         }
         state_apply(&game.state);
         game_update(&game, &input, 1.0f / 60.0f);

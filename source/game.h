@@ -6,6 +6,7 @@
 #include "state.h"
 #include "garage.h"
 #include "world.h"
+#include "mission.h"
 
 typedef struct DriveGame {
     Vehicle vehicle;
@@ -13,6 +14,7 @@ typedef struct DriveGame {
     StateMachine state;
     Garage garage;
     World world;
+    Mission mission;
     float time_of_day;
     unsigned long frame;
 } DriveGame;
