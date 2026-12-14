@@ -1,12 +1,12 @@
 TARGET = DRIVEPACIFIC
-OFILES = source/main.o source/game.o source/vehicle.o source/anomaly.o source/input.o source/state.o source/garage.o source/world.o source/mission.o
+OFILES = source/main.o source/game.o source/vehicle.o source/anomaly.o source/input.o source/state.o source/garage.o source/world.o source/mission.o source/camera.o source/hud.o
 
 CFLAGS = -I$(PS3DEV)/ppu/include -std=gnu99 -Wall -O2
 LDFLAGS =
 
 BUILDDIR = build
 PKGFILES = data
-TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.5
+TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.6
 APPID = DPB000001
 
 include $(PSL1GHT)/ppu_rules

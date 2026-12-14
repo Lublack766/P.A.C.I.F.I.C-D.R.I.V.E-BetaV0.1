@@ -7,6 +7,8 @@
 #include "garage.h"
 #include "world.h"
 #include "mission.h"
+#include "camera.h"
+#include "hud.h"
 
 typedef struct DriveGame {
     Vehicle vehicle;
@@ -15,6 +17,8 @@ typedef struct DriveGame {
     Garage garage;
     World world;
     Mission mission;
+    Camera camera;
+    HudData hud;
     float time_of_day;
     unsigned long frame;
 } DriveGame;
