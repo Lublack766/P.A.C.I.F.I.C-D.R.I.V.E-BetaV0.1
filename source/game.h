@@ -5,12 +5,14 @@
 #include "anomaly.h"
 #include "state.h"
 #include "garage.h"
+#include "world.h"
 
 typedef struct DriveGame {
     Vehicle vehicle;
     AnomalyField anomaly;
     StateMachine state;
     Garage garage;
+    World world;
     float time_of_day;
     unsigned long frame;
 } DriveGame;
