@@ -1,10 +1,13 @@
 #include <stdio.h>
+#include <malloc.h>
 #include <unistd.h>
 #include <ppu-types.h>
 #include <sys/process.h>
 #include <sysutil/sysutil.h>
+#include <rsx/rsx.h>
 #include "game.h"
 #include "input.h"
+#include "rsxutil.h"
 
 static volatile int running = 1;
 
@@ -23,8 +26,11 @@ int main(void)
 {
     DriveGame game;
     VehicleInput input;
+    void *host_addr = memalign(1024 * 1024, HOST_SIZE);
 
     sysUtilRegisterCallback(SYSUTIL_EVENT_SLOT0, on_exit, NULL);
+    init_screen(host_addr, HOST_SIZE);
+    setRenderTarget(curr_fb);
     input_init();
     game_init(&game);
 
@@ -45,6 +51,11 @@ int main(void)
         }
         state_apply(&game.state);
         game_update(&game, &input, 1.0f / 60.0f);
+        rsxSetClearColor(context, 0x101820);
+        rsxSetClearDepthStencil(context, 0xffff);
+        rsxClearSurface(context, GCM_CLEAR_R | GCM_CLEAR_G | GCM_CLEAR_B |
+                        GCM_CLEAR_A | GCM_CLEAR_Z);
+        flip();
         sysUtilCheckCallback();
         usleep(16666);
     }
