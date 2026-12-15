@@ -65,7 +65,9 @@ int main(void)
             state_request(&game.state, STATE_TITLE);
         }
         state_apply(&game.state);
-        game_update(&game, &input, 1.0f / 60.0f);
+        if (game.state.current != STATE_PAUSE) {
+            game_update(&game, &input, 1.0f / 60.0f);
+        }
         sysUtilCheckCallback();
         /* Keep the PPU responsive to the PS button: the CPU demo scene is
          * rendered at 15 Hz while simulation/input remain at 60 Hz. */
