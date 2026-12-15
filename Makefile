@@ -9,7 +9,9 @@ LDFLAGS = -lrsx -lgcm_sys -lio -lsysutil -lrt -llv2 -lm
 
 BUILDDIR = build
 PKGFILES = data
-TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.19
+ICON0 = data/ICON0.PNG
+SFOXML = data/sfo.xml
+TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.20
 APPID = DPB000001
 
 include $(PSL1GHT)/ppu_rules

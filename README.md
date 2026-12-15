@@ -1,4 +1,4 @@
-# D.R.I.V.E P.A.C.I.F.I.C — V0.19
+# D.R.I.V.E P.A.C.I.F.I.C — V0.20
 
 Proyecto original de supervivencia y conducción para PlayStation 3, escrito para
 PSL1GHT/PS3DEV. La primera entrega técnica será una escena de conducción con
@@ -48,3 +48,6 @@ V0.18 corrige el enlazado mixto C/C++ del renderer RSX y añade las rutas de
 librerías necesarias para generar el ELF/SELF del juego.
 V0.19 añade flags de compilación Cell/PS3, includes explícitos del SDK y copia
 del manifiesto de actualización dentro de los archivos del PKG.
+librerías necesarias para generar el ELF/SELF del juego.
+V0.20 incluye localmente el icono XMB y la plantilla SFO para evitar fallos
+del empaquetado cuando el runner no los encuentra en PS3DEV.
