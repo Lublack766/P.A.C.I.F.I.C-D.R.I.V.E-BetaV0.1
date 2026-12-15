@@ -198,6 +198,8 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel,
 	u32 w = display_width, h = display_height;
 	u32 horizon = h * 46 / 100;
 	u32 y, x;
+	static u32 anomaly_tick = 0;
+	anomaly_tick++;
 	for (y = 0; y < h; ++y) {
 		u32 t = (y < horizon) ? (y * 255 / (horizon ? horizon : 1)) : 255;
 		u32 row_color = (y < horizon) ? demo_mix(sky_color, 0x18203c, t) : road_color;
@@ -227,6 +229,15 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel,
 		if (d > r2 - radius * 3 && d < r2 + radius * 3) {
 			int px = cx + xx, py = cy + yy;
 			if (px >= 0 && py >= 0 && (u32)px < w && (u32)py < h) pixels[py * w + px] = 0x28bce8;
+		}
+	}
+	/* animated anomaly particles, kept intentionally cheap for the PPU */
+	for (u32 particle = 0; particle < 16; ++particle) {
+		int px = cx + (int)((particle * 37u + anomaly_tick * (particle + 3u)) % (u32)(radius * 2 + 1)) - radius;
+		int py = cy + (int)((particle * 61u + anomaly_tick * 2u) % (u32)(radius * 2 + 1)) - radius;
+		int dx = px - cx, dy = py - cy;
+		if (dx * dx + dy * dy < radius * radius && px >= 1 && py >= 1 && (u32)(px + 2) < w && (u32)(py + 2) < h) {
+			for (int sy = 0; sy < 3; ++sy) for (int sx = 0; sx < 3; ++sx) pixels[(py + sy) * w + px + sx] = (particle & 1u) ? 0x54dff2 : 0x8a6cff;
 		}
 	}
 	/* low-poly 3D vehicle: perspective faces, cabin, glass and shadow */
