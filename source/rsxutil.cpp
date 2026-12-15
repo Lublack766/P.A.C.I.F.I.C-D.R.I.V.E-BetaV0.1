@@ -191,7 +191,7 @@ static void demo_quad(u32 *pixels, u32 w, u32 h, DemoPoint a, DemoPoint b, DemoP
 	demo_triangle(pixels, w, h, a, c, d, color);
 }
 
-void rsxDrawDemoFrame(u32 sky_color, u32 road_color)
+void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state)
 {
 	/* CPU-authored back-buffer scene: a safe RSX bring-up image before shaders. */
 	u32 *pixels = color_buffer[curr_fb];
@@ -269,5 +269,14 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color)
 	for (int yy = -sr; yy <= sr; ++yy) for (int xx = -sr; xx <= sr; ++xx) {
 		int d = xx * xx + yy * yy;
 		if (d > sr * sr - sr * 3 && d < sr * sr + sr * 3 && sx + xx >= 0 && sy + yy >= 0 && (u32)(sx + xx) < w && (u32)(sy + yy) < h) pixels[(sy + yy) * w + sx + xx] = 0x35b8d2;
+	}
+	if (game_state == 0u || game_state == 1u) {
+		DemoPoint a = {(int)(w * .08f), (int)(h * .30f)}, b = {(int)(w * .43f), (int)(h * .30f)};
+		demo_quad(pixels, w, h, a, b, (DemoPoint){b.x, b.y + (int)(h * .26f)}, (DemoPoint){a.x, a.y + (int)(h * .26f)}, 0x0b1422);
+		demo_quad(pixels, w, h, (DemoPoint){a.x + 12, a.y + 12}, (DemoPoint){b.x - 12, a.y + 12}, (DemoPoint){b.x - 12, a.y + 20}, (DemoPoint){a.x + 12, a.y + 20}, 0x35b8d2);
+		for (u32 row = 0; row < 3; ++row) {
+			int top = a.y + 42 + (int)row * 34;
+			demo_quad(pixels, w, h, (DemoPoint){a.x + 20, top}, (DemoPoint){b.x - 20, top}, (DemoPoint){b.x - 20, top + 18}, (DemoPoint){a.x + 20, top + 18}, row == (game_state == 0u ? 0u : 1u) ? 0x24647d : 0x1a2836);
+		}
 	}
 }
