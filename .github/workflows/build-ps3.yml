@@ -38,7 +38,6 @@ jobs:
           echo "PATH=$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH" >> "$GITHUB_ENV"
 
       - name: Build project package
-        working-directory: drive-pacific
         run: |
           set -o pipefail
           make pkg 2>&1 | tee "$GITHUB_WORKSPACE/project-build.log"
@@ -47,7 +46,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: drive-pacific-ps3
-          path: drive-pacific/*.pkg
+          path: '*.pkg'
 
       - name: Upload PS3DEV build log
         if: always()
@@ -65,7 +64,6 @@ jobs:
 
       - name: Create update manifest
         if: success() && startsWith(github.ref, 'refs/tags/V')
-        working-directory: drive-pacific
         run: |
           VERSION="${GITHUB_REF_NAME}"
           PACKAGE="DRIVEPACIFIC.pkg"
@@ -80,5 +78,5 @@ jobs:
           tag_name: ${{ github.ref_name }}
           generate_release_notes: true
           files: |
-            drive-pacific/*.pkg
-            drive-pacific/update.json
+            *.pkg
+            update.json
