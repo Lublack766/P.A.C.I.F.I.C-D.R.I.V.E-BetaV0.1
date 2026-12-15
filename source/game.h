@@ -12,6 +12,7 @@
 #include "salvage.h"
 #include "render.h"
 #include "menu.h"
+#include "update.h"
 
 typedef struct DriveGame {
     Vehicle vehicle;
@@ -25,6 +26,7 @@ typedef struct DriveGame {
     SalvageNode salvage[3];
     RenderFrame render_frame;
     MenuVisual menu;
+    UpdateService update;
     float time_of_day;
     unsigned long frame;
 } DriveGame;

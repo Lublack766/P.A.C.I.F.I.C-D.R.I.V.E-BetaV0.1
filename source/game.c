@@ -10,6 +10,7 @@ void game_init(DriveGame *game)
     mission_init(&game->mission);
     camera_init(&game->camera);
     menu_init(&game->menu);
+    update_init(&game->update, 12);
     salvage_init(&game->salvage[0], 120.0f, 8);
     salvage_init(&game->salvage[1], 330.0f, 14);
     salvage_init(&game->salvage[2], 520.0f, 22);
