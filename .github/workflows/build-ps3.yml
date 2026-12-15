@@ -9,7 +9,7 @@ on:
       - 'V*'
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
