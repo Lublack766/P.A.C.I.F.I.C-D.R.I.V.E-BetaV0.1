@@ -88,11 +88,13 @@ jobs:
             const log = fs.existsSync('project-build.log')
               ? fs.readFileSync('project-build.log', 'utf8').slice(-12000)
               : 'No se encontró project-build.log';
+            const body = 'Diagnóstico automático de Build project package:\n\n'
+              + '```text\n' + log + '\n```';
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `Build diagnostics ${context.runId}`,
-              body: `Diagnóstico automático de Build project package:\n\n\\`\\`\\`text\n${log}\n\\`\\`\\``
+              title: 'Build diagnostics ' + context.runId,
+              body
             });
 
       - name: Create update manifest
