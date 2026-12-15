@@ -13,7 +13,7 @@ static volatile int running = 1;
 
 SYS_PROCESS_PARAM(1001, 0x100000);
 
-static void on_exit(u64 status, u64 param, void *userdata)
+static void system_exit_callback(u64 status, u64 param, void *userdata)
 {
     (void)param;
     (void)userdata;
@@ -33,7 +33,7 @@ int main(void)
         return 1;
     }
 
-    sysUtilRegisterCallback(SYSUTIL_EVENT_SLOT0, on_exit, NULL);
+    sysUtilRegisterCallback(SYSUTIL_EVENT_SLOT0, system_exit_callback, NULL);
     init_screen(host_addr, HOST_SIZE);
     setRenderTarget(curr_fb);
     input_init();
@@ -43,7 +43,7 @@ int main(void)
      * Núcleo inicial de la aplicación PS3. Los módulos de vídeo RSX, mando,
      * audio, física y streaming se conectarán aquí sin depender de PC.
      */
-    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.14\n");
+    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.24\n");
     printf("PS3 native bootstrap online\n");
 
     while (running) {
@@ -67,7 +67,5 @@ int main(void)
 
     input_shutdown();
     sysUtilUnregisterCallback(SYSUTIL_EVENT_SLOT0);
-    finish();
-
     return 0;
 }
