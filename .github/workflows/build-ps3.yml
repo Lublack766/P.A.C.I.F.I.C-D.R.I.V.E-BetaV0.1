@@ -32,7 +32,7 @@ jobs:
           export PS3TOOLCHAIN_RELEASE_TAG=nightly-2026-10-11
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
           cd "$HOME/ps3dev-src"
-          ./build-all.sh 2>&1 | tee "$GITHUB_WORKSPACE/ps3dev-build.log"
+          ./build-all.sh 1 2 2>&1 | tee "$GITHUB_WORKSPACE/ps3dev-build.log"
           echo "PS3DEV=$PS3DEV" >> "$GITHUB_ENV"
           echo "PSL1GHT=$PSL1GHT" >> "$GITHUB_ENV"
           echo "PATH=$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH" >> "$GITHUB_ENV"
