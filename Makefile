@@ -3,11 +3,13 @@ OFILES = source/main.o source/game.o source/vehicle.o source/anomaly.o source/in
 
 CFLAGS = -I$(PS3DEV)/ppu/include -Iinclude -std=gnu99 -Wall -O2
 CXXFLAGS = -I$(PS3DEV)/ppu/include -Iinclude -Wall -O2
+LD = $(CXX)
+LIBPATHS = -L$(PS3DEV)/ppu/lib -L$(PSL1GHT)/ppu/lib
 LDFLAGS = -lrsx -lgcm_sys -lio -lsysutil -lrt -llv2 -lm
 
 BUILDDIR = build
 PKGFILES = data
-TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.17
+TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.18
 APPID = DPB000001
 
 include $(PSL1GHT)/ppu_rules
