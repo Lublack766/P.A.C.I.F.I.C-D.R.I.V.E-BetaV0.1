@@ -191,7 +191,7 @@ static void demo_quad(u32 *pixels, u32 w, u32 h, DemoPoint a, DemoPoint b, DemoP
 	demo_triangle(pixels, w, h, a, c, d, color);
 }
 
-void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state)
+void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel, float body_health)
 {
 	/* CPU-authored back-buffer scene: a safe RSX bring-up image before shaders. */
 	u32 *pixels = color_buffer[curr_fb];
@@ -257,9 +257,13 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state)
 	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 8, panel_a.y + 8}, (DemoPoint){panel_b.x - 8, panel_b.y + 8}, (DemoPoint){panel_b.x - 8, panel_a.y + 15}, (DemoPoint){panel_a.x + 8, panel_a.y + 15}, 0x2c83a0);
 	/* fuel and body condition bars */
 	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 34}, (DemoPoint){panel_a.x + 160, panel_a.y + 34}, (DemoPoint){panel_a.x + 160, panel_a.y + 43}, (DemoPoint){panel_a.x + 12, panel_a.y + 43}, 0x273542);
-	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 34}, (DemoPoint){panel_a.x + 115, panel_a.y + 34}, (DemoPoint){panel_a.x + 115, panel_a.y + 43}, (DemoPoint){panel_a.x + 12, panel_a.y + 43}, 0x35b8d2);
+	if (fuel < 0.0f) fuel = 0.0f; if (fuel > 100.0f) fuel = 100.0f;
+	if (body_health < 0.0f) body_health = 0.0f; if (body_health > 100.0f) body_health = 100.0f;
+	int fuel_width = 12 + (int)(fuel * 1.03f);
+	int body_width = 12 + (int)(body_health * 1.26f);
+	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 34}, (DemoPoint){panel_a.x + fuel_width, panel_a.y + 34}, (DemoPoint){panel_a.x + fuel_width, panel_a.y + 43}, (DemoPoint){panel_a.x + 12, panel_a.y + 43}, 0x35b8d2);
 	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 58}, (DemoPoint){panel_a.x + 160, panel_a.y + 58}, (DemoPoint){panel_a.x + 160, panel_a.y + 67}, (DemoPoint){panel_a.x + 12, panel_a.y + 67}, 0x273542);
-	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 58}, (DemoPoint){panel_a.x + 138, panel_a.y + 58}, (DemoPoint){panel_a.x + 138, panel_a.y + 67}, (DemoPoint){panel_a.x + 12, panel_a.y + 67}, 0xd58c4b);
+	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 58}, (DemoPoint){panel_a.x + body_width, panel_a.y + 58}, (DemoPoint){panel_a.x + body_width, panel_a.y + 67}, (DemoPoint){panel_a.x + 12, panel_a.y + 67}, body_health < 30.0f ? 0xd04444 : 0xd58c4b);
 	/* objective marker */
 	DemoPoint obj_a = {(int)(w * .72f), (int)(h * .08f)}, obj_b = {(int)(w * .94f), (int)(h * .08f)};
 	demo_quad(pixels, w, h, obj_a, obj_b, (DemoPoint){obj_b.x, obj_b.y + 54}, (DemoPoint){obj_a.x, obj_a.y + 54}, 0x111d2b);

@@ -45,7 +45,7 @@ int main(void)
      * Núcleo inicial de la aplicación PS3. Los módulos de vídeo RSX, mando,
      * audio, física y streaming se conectarán aquí sin depender de PC.
      */
-    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.34\n");
+    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.35\n");
     printf("PS3 native bootstrap online\n");
 
     while (running) {
@@ -68,7 +68,8 @@ int main(void)
         /* Keep the PPU responsive to the PS button: the CPU demo scene is
          * rendered at 15 Hz while simulation/input remain at 60 Hz. */
         if ((visual_frame++ & 3u) == 0u) {
-            rsxDrawDemoFrame(render_clear_color(&game.render_frame), 0x18202c, (u32)game.state.current);
+            rsxDrawDemoFrame(render_clear_color(&game.render_frame), 0x18202c,
+                             (u32)game.state.current, game.vehicle.fuel, game.vehicle.body_health);
             flip();
         }
         usleep(16666);

@@ -26,7 +26,7 @@ void setRenderTarget(u32 index);
 void init_screen(void *host_addr,u32 size);
 void waitflip();
 void flip();
-void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state);
+void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel, float body_health);
 #ifdef __cplusplus
 }
 #endif
