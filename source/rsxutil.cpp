@@ -240,6 +240,15 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel,
 			for (int sy = 0; sy < 3; ++sy) for (int sx = 0; sx < 3; ++sx) pixels[(py + sy) * w + px + sx] = (particle & 1u) ? 0x54dff2 : 0x8a6cff;
 		}
 	}
+	/* light rain streaks across the storm sky */
+	for (u32 drop = 0; drop < 28; ++drop) {
+		int dx = (int)((drop * 83u + anomaly_tick * 3u) % (w ? w : 1u));
+		int dy = (int)((drop * 47u + anomaly_tick * 5u) % (h * 48 / 100u));
+		for (int step = 0; step < 7; ++step) {
+			int rx = dx - step * 2, ry = dy + step * 5;
+			if (rx >= 0 && ry >= 0 && (u32)rx < w && (u32)ry < h) pixels[ry * w + rx] = 0x557b92;
+		}
+	}
 	/* low-poly 3D vehicle: perspective faces, cabin, glass and shadow */
 	DemoPoint shadow_a = {(int)(w * .30f), (int)(h * .80f)}, shadow_b = {(int)(w * .70f), (int)(h * .80f)};
 	demo_quad(pixels, w, h, shadow_a, (DemoPoint){shadow_b.x, shadow_b.y + 18}, (DemoPoint){shadow_b.x + 30, shadow_b.y + 8}, (DemoPoint){shadow_a.x - 30, shadow_a.y + 8}, 0x080b12);
