@@ -1,4 +1,4 @@
-# D.R.I.V.E P.A.C.I.F.I.C — V0.21
+# D.R.I.V.E P.A.C.I.F.I.C — V0.22
 
 Proyecto original de supervivencia y conducción para PlayStation 3, escrito para
 PSL1GHT/PS3DEV. La primera entrega técnica será una escena de conducción con
@@ -52,4 +52,5 @@ librerías necesarias para generar el ELF/SELF del juego.
 V0.20 incluye localmente el icono XMB y la plantilla SFO para evitar fallos
 del empaquetado cuando el runner no los encuentra en PS3DEV.
 V0.21 corrige las rutas del workflow para compilar desde la raíz real del
-repositorio.
+repositorio. V0.22 publica automáticamente el diagnóstico de `make pkg` en
+una incidencia si el empaquetado falla.
