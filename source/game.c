@@ -9,6 +9,7 @@ void game_init(DriveGame *game)
     world_init(&game->world);
     mission_init(&game->mission);
     camera_init(&game->camera);
+    menu_init(&game->menu);
     salvage_init(&game->salvage[0], 120.0f, 8);
     salvage_init(&game->salvage[1], 330.0f, 14);
     salvage_init(&game->salvage[2], 520.0f, 22);
@@ -40,6 +41,7 @@ void game_update(DriveGame *game, const VehicleInput *input, float dt)
                game->garage.scrap);
     render_build_frame(&game->render_frame, &game->camera, &game->world,
                        &game->hud, game->anomaly.intensity);
+    menu_update(&game->menu, dt);
     game->time_of_day += dt * 0.002f;
     if (game->time_of_day >= 1.0f) game->time_of_day -= 1.0f;
     game->frame++;

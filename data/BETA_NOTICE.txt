@@ -1,0 +1,13 @@
+D.R.I.V.E P.A.C.I.F.I.C BetaV0.11
+
+Este no es un port: es un juego original desarrollado desde cero para
+PlayStation 3, inspirado en la jugabilidad de los juegos de conducción y
+supervivencia con anomalías.
+
+El proyecto todavía está en beta. Se añadirán nuevas funciones, contenido y
+mejoras mediante futuras actualizaciones.
+
+Desarrollado por Lublack766
+
+Pulsa X para continuar.
+Pulsa O para salir.

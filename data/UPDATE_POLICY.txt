@@ -1,0 +1,6 @@
+Las actualizaciones se comprobarán únicamente con conexión Wi-Fi activa y
+requieren confirmación del jugador.
+
+El juego no reemplaza su propio ejecutable mientras está abierto. Una futura
+aplicación actualizadora separada descargará el nuevo PKG, verificará la
+versión y solicitará volver al XMB para instalarlo.
