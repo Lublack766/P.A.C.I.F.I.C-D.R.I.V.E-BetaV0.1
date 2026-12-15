@@ -22,6 +22,10 @@ void vehicle_init(Vehicle *vehicle)
     vehicle->engine_health = 1.0f;
     vehicle->body_health = 1.0f;
     vehicle->distance = 0.0f;
+    vehicle->traction = 1.0f;
+    vehicle->suspension = 1.0f;
+    vehicle->wheel_slip = 0.0f;
+    vehicle->impact_damage = 0.0f;
 }
 
 void vehicle_update(Vehicle *vehicle, const VehicleInput *input, float dt)
@@ -33,6 +37,11 @@ void vehicle_update(Vehicle *vehicle, const VehicleInput *input, float dt)
     vehicle->speed += (engine_force - braking - drag) * dt;
     vehicle->speed = clampf(vehicle->speed, 0.0f, 48.0f);
     vehicle->steering += (input->steering - vehicle->steering) * dt * 8.0f;
+    vehicle->wheel_slip = clampf((vehicle->speed * 0.018f * input->steering) /
+                                 (vehicle->traction + 0.01f), -1.0f, 1.0f);
+    vehicle->impact_damage = clampf(vehicle->wheel_slip * vehicle->wheel_slip *
+                                     dt * 0.002f, 0.0f, 0.01f);
+    vehicle_apply_damage(vehicle, 0.0f, vehicle->impact_damage);
     vehicle->distance += vehicle->speed * dt;
 
     if (input->throttle > 0.01f) {

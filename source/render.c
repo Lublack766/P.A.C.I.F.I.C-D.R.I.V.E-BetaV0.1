@@ -7,6 +7,8 @@ void render_build_frame(RenderFrame *frame, const Camera *camera, const World *w
     frame->cloud_cover = world->cloud_cover;
     frame->moon_visibility = world->moon_visibility;
     frame->anomaly_glow = anomaly_glow;
+    frame->reflection_strength = (0.25f + world->cloud_cover * 0.35f) *
+                                 (1.0f - anomaly_glow * 0.25f);
     frame->hud = *hud;
 }
 

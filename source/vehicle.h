@@ -9,6 +9,10 @@ typedef struct Vehicle {
     float engine_health;
     float body_health;
     float distance;
+    float traction;
+    float suspension;
+    float wheel_slip;
+    float impact_damage;
 } Vehicle;
 
 typedef struct VehicleInput {

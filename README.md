@@ -1,4 +1,4 @@
-# D.R.I.V.E P.A.C.I.F.I.C — V0.15
+# D.R.I.V.E P.A.C.I.F.I.C — V0.16
 
 Proyecto original de supervivencia y conducción para PlayStation 3, escrito para
 PSL1GHT/PS3DEV. La primera entrega técnica será una escena de conducción con
@@ -41,3 +41,6 @@ disponible, salida solicitada y listo para instalar únicamente cuando el juego
 ya está cerrado.
 V0.14 corrige el movimiento accidental del vehículo en título/garaje,
 sincroniza la versión del actualizador y añade cierre limpio del RSX.
+V0.16 añade tracción, deslizamiento de ruedas, suspensión, daño por pérdida
+de control y parámetros de reflejo listos para materiales RSX. La salida intenta
+1080p cuando está disponible y usa 720p como objetivo estable.

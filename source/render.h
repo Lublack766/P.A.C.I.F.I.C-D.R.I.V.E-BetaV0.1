@@ -9,6 +9,7 @@ typedef struct RenderFrame {
     float cloud_cover;
     float moon_visibility;
     float anomaly_glow;
+    float reflection_strength;
     HudData hud;
 } RenderFrame;
 void render_build_frame(RenderFrame *frame, const Camera *camera, const World *world, const HudData *hud, float anomaly_glow);
