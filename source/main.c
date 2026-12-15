@@ -45,16 +45,22 @@ int main(void)
      * Núcleo inicial de la aplicación PS3. Los módulos de vídeo RSX, mando,
      * audio, física y streaming se conectarán aquí sin depender de PC.
      */
-    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.33\n");
+    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.34\n");
     printf("PS3 native bootstrap online\n");
 
     while (running) {
         input_poll(&input);
-        if (input.repair && game.state.current == STATE_TITLE) {
-            state_request(&game.state, STATE_GARAGE);
-        } else if (input.throttle > 0.05f && game.state.current == STATE_GARAGE) {
+        if (game.state.current == STATE_TITLE) {
+            if (input.menu_up) game.menu.selected = (game.menu.selected + 2) % 3;
+            if (input.menu_down) game.menu.selected = (game.menu.selected + 1) % 3;
+            if (input.menu_select || input.repair) state_request(&game.state, STATE_GARAGE);
+        } else if (game.state.current == STATE_GARAGE && (input.menu_select || input.throttle > 0.05f)) {
             state_request(&game.state, STATE_EXPEDITION);
             mission_start(&game.mission);
+        } else if (input.menu_back && game.state.current == STATE_EXPEDITION) {
+            state_request(&game.state, STATE_GARAGE);
+        } else if (input.menu_back && game.state.current == STATE_GARAGE) {
+            state_request(&game.state, STATE_TITLE);
         }
         state_apply(&game.state);
         game_update(&game, &input, 1.0f / 60.0f);

@@ -20,6 +20,10 @@ typedef struct VehicleInput {
     float brake;
     float steering;
     int repair;
+    int menu_up;
+    int menu_down;
+    int menu_select;
+    int menu_back;
 } VehicleInput;
 
 void vehicle_init(Vehicle *vehicle);
