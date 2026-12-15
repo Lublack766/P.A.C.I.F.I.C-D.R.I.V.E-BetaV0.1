@@ -11,7 +11,7 @@ BUILDDIR = build
 PKGFILES = data
 ICON0 = data/ICON0.PNG
 SFOXML = data/sfo.xml
-TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.31
+TITLE = D.R.I.V.E P.A.C.I.F.I.C V0.32
 APPID = DPB000001
 
 include $(PSL1GHT)/ppu_rules

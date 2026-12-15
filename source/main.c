@@ -45,7 +45,7 @@ int main(void)
      * Núcleo inicial de la aplicación PS3. Los módulos de vídeo RSX, mando,
      * audio, física y streaming se conectarán aquí sin depender de PC.
      */
-    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.31\n");
+    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.32\n");
     printf("PS3 native bootstrap online\n");
 
     while (running) {

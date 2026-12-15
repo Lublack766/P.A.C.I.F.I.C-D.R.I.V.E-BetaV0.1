@@ -248,4 +248,26 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color)
 		for (int yy = -wheel_r; yy <= wheel_r; ++yy) for (int xx = -wheel_r; xx <= wheel_r; ++xx)
 			if (xx * xx + yy * yy < wheel_r * wheel_r && wx + xx >= 0 && wheel_y + yy >= 0 && (u32)(wx + xx) < w && (u32)(wheel_y + yy) < h) pixels[(wheel_y + yy) * w + wx + xx] = 0x05070b;
 	}
+	/* cockpit HUD panels: status, fuel, damage and objective */
+	DemoPoint panel_a = {(int)(w * .055f), (int)(h * .08f)};
+	DemoPoint panel_b = {(int)(w * .30f), (int)(h * .08f)};
+	DemoPoint panel_c = {(int)(w * .30f), (int)(h * .20f)};
+	DemoPoint panel_d = {(int)(w * .055f), (int)(h * .20f)};
+	demo_quad(pixels, w, h, panel_a, panel_b, panel_c, panel_d, 0x111d2b);
+	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 8, panel_a.y + 8}, (DemoPoint){panel_b.x - 8, panel_b.y + 8}, (DemoPoint){panel_b.x - 8, panel_a.y + 15}, (DemoPoint){panel_a.x + 8, panel_a.y + 15}, 0x2c83a0);
+	/* fuel and body condition bars */
+	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 34}, (DemoPoint){panel_a.x + 160, panel_a.y + 34}, (DemoPoint){panel_a.x + 160, panel_a.y + 43}, (DemoPoint){panel_a.x + 12, panel_a.y + 43}, 0x273542);
+	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 34}, (DemoPoint){panel_a.x + 115, panel_a.y + 34}, (DemoPoint){panel_a.x + 115, panel_a.y + 43}, (DemoPoint){panel_a.x + 12, panel_a.y + 43}, 0x35b8d2);
+	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 58}, (DemoPoint){panel_a.x + 160, panel_a.y + 58}, (DemoPoint){panel_a.x + 160, panel_a.y + 67}, (DemoPoint){panel_a.x + 12, panel_a.y + 67}, 0x273542);
+	demo_quad(pixels, w, h, (DemoPoint){panel_a.x + 12, panel_a.y + 58}, (DemoPoint){panel_a.x + 138, panel_a.y + 58}, (DemoPoint){panel_a.x + 138, panel_a.y + 67}, (DemoPoint){panel_a.x + 12, panel_a.y + 67}, 0xd58c4b);
+	/* objective marker */
+	DemoPoint obj_a = {(int)(w * .72f), (int)(h * .08f)}, obj_b = {(int)(w * .94f), (int)(h * .08f)};
+	demo_quad(pixels, w, h, obj_a, obj_b, (DemoPoint){obj_b.x, obj_b.y + 54}, (DemoPoint){obj_a.x, obj_a.y + 54}, 0x111d2b);
+	demo_quad(pixels, w, h, (DemoPoint){obj_a.x + 10, obj_a.y + 10}, (DemoPoint){obj_a.x + 18, obj_a.y + 10}, (DemoPoint){obj_a.x + 18, obj_a.y + 42}, (DemoPoint){obj_a.x + 10, obj_a.y + 42}, 0x2dd1ed);
+	/* speedometer ring */
+	int sx = (int)(w * .86f), sy = (int)(h * .82f), sr = (int)(h * .09f);
+	for (int yy = -sr; yy <= sr; ++yy) for (int xx = -sr; xx <= sr; ++xx) {
+		int d = xx * xx + yy * yy;
+		if (d > sr * sr - sr * 3 && d < sr * sr + sr * 3 && sx + xx >= 0 && sy + yy >= 0 && (u32)(sx + xx) < w && (u32)(sy + yy) < h) pixels[(sy + yy) * w + sx + xx] = 0x35b8d2;
+	}
 }
