@@ -161,6 +161,36 @@ static inline u32 demo_mix(u32 a, u32 b, u32 t)
 	       ((ab * (255 - t) + bb * t) / 255);
 }
 
+typedef struct DemoPoint { int x, y; } DemoPoint;
+
+static inline int demo_edge(DemoPoint a, DemoPoint b, int x, int y)
+{
+	return (x - a.x) * (b.y - a.y) - (y - a.y) * (b.x - a.x);
+}
+
+static void demo_triangle(u32 *pixels, u32 w, u32 h, DemoPoint a, DemoPoint b, DemoPoint c, u32 color)
+{
+	int minx = a.x, maxx = a.x, miny = a.y, maxy = a.y;
+	if (b.x < minx) minx = b.x; if (c.x < minx) minx = c.x;
+	if (b.x > maxx) maxx = b.x; if (c.x > maxx) maxx = c.x;
+	if (b.y < miny) miny = b.y; if (c.y < miny) miny = c.y;
+	if (b.y > maxy) maxy = b.y; if (c.y > maxy) maxy = c.y;
+	if (minx < 0) minx = 0; if (miny < 0) miny = 0;
+	if (maxx >= (int)w) maxx = (int)w - 1; if (maxy >= (int)h) maxy = (int)h - 1;
+	int area = demo_edge(a, b, c.x, c.y);
+	if (area == 0) return;
+	for (int y = miny; y <= maxy; ++y) for (int x = minx; x <= maxx; ++x) {
+		int w0 = demo_edge(b, c, x, y), w1 = demo_edge(c, a, x, y), w2 = demo_edge(a, b, x, y);
+		if ((w0 >= 0 && w1 >= 0 && w2 >= 0) || (w0 <= 0 && w1 <= 0 && w2 <= 0)) pixels[y * w + x] = color;
+	}
+}
+
+static void demo_quad(u32 *pixels, u32 w, u32 h, DemoPoint a, DemoPoint b, DemoPoint c, DemoPoint d, u32 color)
+{
+	demo_triangle(pixels, w, h, a, b, c, color);
+	demo_triangle(pixels, w, h, a, c, d, color);
+}
+
 void rsxDrawDemoFrame(u32 sky_color, u32 road_color)
 {
 	/* CPU-authored back-buffer scene: a safe RSX bring-up image before shaders. */
@@ -199,15 +229,23 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color)
 			if (px >= 0 && py >= 0 && (u32)px < w && (u32)py < h) pixels[py * w + px] = 0x28bce8;
 		}
 	}
-	/* vehicle silhouette */
-	u32 carx = w * 50 / 100, cary = h * 68 / 100, carw = w * 24 / 100, carh = h * 10 / 100;
-	for (y = cary; y < cary + carh && y < h; ++y)
-		for (x = carx - carw / 2; x < carx + carw / 2 && x < w; ++x) if (x < w) pixels[y * w + x] = 0xa7bbc7;
-	for (y = cary - carh * 7 / 10; y < cary + 2 && y < h; ++y)
-		for (x = carx - carw * 3 / 10; x < carx + carw * 3 / 10 && x < w; ++x) if (x < w) pixels[y * w + x] = 0x243746;
+	/* low-poly 3D vehicle: perspective faces, cabin, glass and shadow */
+	DemoPoint shadow_a = {(int)(w * .30f), (int)(h * .80f)}, shadow_b = {(int)(w * .70f), (int)(h * .80f)};
+	demo_quad(pixels, w, h, shadow_a, (DemoPoint){shadow_b.x, shadow_b.y + 18}, (DemoPoint){shadow_b.x + 30, shadow_b.y + 8}, (DemoPoint){shadow_a.x - 30, shadow_a.y + 8}, 0x080b12);
+	DemoPoint body_a = {(int)(w * .34f), (int)(h * .66f)}, body_b = {(int)(w * .66f), (int)(h * .66f)};
+	DemoPoint body_c = {(int)(w * .70f), (int)(h * .76f)}, body_d = {(int)(w * .30f), (int)(h * .76f)};
+	demo_quad(pixels, w, h, body_a, body_b, body_c, body_d, 0xa7bbc7);
+	demo_quad(pixels, w, h, body_b, (DemoPoint){body_b.x + 20, body_b.y + 10}, (DemoPoint){body_c.x + 10, body_c.y - 4}, body_c, 0x536b79);
+	demo_quad(pixels, w, h, body_a, (DemoPoint){body_a.x + 20, body_a.y + 10}, (DemoPoint){body_d.x - 10, body_d.y - 4}, body_d, 0x5c7484);
+	DemoPoint cab_a = {(int)(w * .40f), (int)(h * .65f)}, cab_b = {(int)(w * .60f), (int)(h * .65f)};
+	demo_quad(pixels, w, h, cab_a, cab_b, (DemoPoint){(int)(w * .56f), (int)(h * .54f)}, (DemoPoint){(int)(w * .44f), (int)(h * .54f)}, 0x263b4c);
+	demo_quad(pixels, (u32)w, (u32)h, (DemoPoint){(int)(w * .445f), (int)(h * .595f)}, (DemoPoint){(int)(w * .50f), (int)(h * .595f)}, (DemoPoint){(int)(w * .50f), (int)(h * .555f)}, (DemoPoint){(int)(w * .45f), (int)(h * .555f)}, 0x6ea4b4);
+	demo_quad(pixels, w, h, (DemoPoint){(int)(w * .505f), (int)(h * .595f)}, (DemoPoint){(int)(w * .555f), (int)(h * .595f)}, (DemoPoint){(int)(w * .55f), (int)(h * .555f)}, (DemoPoint){(int)(w * .505f), (int)(h * .555f)}, 0x4d8194);
+	/* wheels */
+	int wheel_y = (int)(h * .765f), wheel_r = (int)(h * .045f);
 	for (int wheel = -1; wheel <= 1; wheel += 2) {
-		int wx = (int)carx + wheel * (int)(carw * 34 / 100), wy = (int)(cary + carh);
-		for (int yy = -12; yy <= 12; ++yy) for (int xx = -12; xx <= 12; ++xx)
-			if (xx * xx + yy * yy < 144 && wx + xx >= 0 && wy + yy >= 0 && (u32)(wx + xx) < w && (u32)(wy + yy) < h) pixels[(wy + yy) * w + wx + xx] = 0x05070b;
+		int wx = (int)(w * .40f) + wheel * (int)(w * .16f);
+		for (int yy = -wheel_r; yy <= wheel_r; ++yy) for (int xx = -wheel_r; xx <= wheel_r; ++xx)
+			if (xx * xx + yy * yy < wheel_r * wheel_r && wx + xx >= 0 && wheel_y + yy >= 0 && (u32)(wx + xx) < w && (u32)(wheel_y + yy) < h) pixels[(wheel_y + yy) * w + wx + xx] = 0x05070b;
 	}
 }
