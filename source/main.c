@@ -58,7 +58,9 @@ int main(void)
             state_request(&game.state, STATE_EXPEDITION);
             mission_start(&game.mission);
         } else if (input.menu_back && game.state.current == STATE_EXPEDITION) {
-            state_request(&game.state, STATE_GARAGE);
+            state_request(&game.state, STATE_PAUSE);
+        } else if ((input.menu_back || input.menu_select) && game.state.current == STATE_PAUSE) {
+            state_request(&game.state, STATE_EXPEDITION);
         } else if (input.menu_back && game.state.current == STATE_GARAGE) {
             state_request(&game.state, STATE_TITLE);
         }

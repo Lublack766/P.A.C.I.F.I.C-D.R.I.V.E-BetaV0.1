@@ -283,4 +283,13 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel,
 			demo_quad(pixels, w, h, (DemoPoint){a.x + 20, top}, (DemoPoint){b.x - 20, top}, (DemoPoint){b.x - 20, top + 18}, (DemoPoint){a.x + 20, top + 18}, row == (game_state == 0u ? 0u : 1u) ? 0x24647d : 0x1a2836);
 		}
 	}
+	if (game_state == 3u) {
+		DemoPoint a = {(int)(w * .34f), (int)(h * .30f)}, b = {(int)(w * .66f), (int)(h * .30f)};
+		demo_quad(pixels, w, h, a, b, (DemoPoint){b.x, b.y + (int)(h * .30f)}, (DemoPoint){a.x, a.y + (int)(h * .30f)}, 0x101d2c);
+		demo_quad(pixels, w, h, (DemoPoint){a.x + 12, a.y + 12}, (DemoPoint){b.x - 12, a.y + 12}, (DemoPoint){b.x - 12, a.y + 20}, (DemoPoint){a.x + 12, a.y + 20}, 0xd58c4b);
+		for (u32 row = 0; row < 2; ++row) {
+			int top = a.y + 50 + (int)row * 42;
+			demo_quad(pixels, w, h, (DemoPoint){a.x + 30, top}, (DemoPoint){b.x - 30, top}, (DemoPoint){b.x - 30, top + 22}, (DemoPoint){a.x + 30, top + 22}, row == 0u ? 0x24647d : 0x1a2836);
+		}
+	}
 }
