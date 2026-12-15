@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - '**'
+    tags:
+      - 'V*'
 
 jobs:
   build:
@@ -51,3 +53,23 @@ jobs:
         with:
           name: ps3dev-build-log
           path: ps3dev-build.log
+
+      - name: Create update manifest
+        if: success() && startsWith(github.ref, 'refs/tags/V')
+        working-directory: drive-pacific
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          PACKAGE="DRIVEPACIFIC.pkg"
+          printf '{"version":"%s","package":"%s","release":"%s"}\n' \
+            "$VERSION" "$PACKAGE" "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${VERSION}" \
+            > update.json
+
+      - name: Publish package release
+        if: success() && startsWith(github.ref, 'refs/tags/V')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            drive-pacific/*.pkg
+            drive-pacific/update.json
