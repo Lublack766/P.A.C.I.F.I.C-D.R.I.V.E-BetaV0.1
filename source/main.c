@@ -73,7 +73,8 @@ int main(void)
          * rendered at 15 Hz while simulation/input remain at 60 Hz. */
         if ((visual_frame++ & 3u) == 0u) {
             rsxDrawDemoFrame(render_clear_color(&game.render_frame), 0x18202c,
-                             (u32)game.state.current, game.vehicle.fuel, game.vehicle.body_health);
+                             (u32)game.state.current, game.vehicle.fuel, game.vehicle.body_health,
+                             game.vehicle.speed);
             flip();
         }
         usleep(16666);

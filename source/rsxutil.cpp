@@ -191,7 +191,7 @@ static void demo_quad(u32 *pixels, u32 w, u32 h, DemoPoint a, DemoPoint b, DemoP
 	demo_triangle(pixels, w, h, a, c, d, color);
 }
 
-void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel, float body_health)
+void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel, float body_health, float speed)
 {
 	/* CPU-authored back-buffer scene: a safe RSX bring-up image before shaders. */
 	u32 *pixels = color_buffer[curr_fb];
@@ -247,6 +247,18 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel,
 		for (int step = 0; step < 7; ++step) {
 			int rx = dx - step * 2, ry = dy + step * 5;
 			if (rx >= 0 && ry >= 0 && (u32)rx < w && (u32)ry < h) pixels[ry * w + rx] = 0x557b92;
+		}
+	}
+	/* speed streaks respond to the vehicle physics */
+	if (speed < 0.0f) speed = 0.0f;
+	if (speed > 1.0f) speed = 1.0f;
+	for (u32 streak = 0; streak < 10; ++streak) {
+		int sx = (int)((streak * 97u + anomaly_tick * (3u + (u32)(speed * 8.0f))) % (w ? w : 1u));
+		int sy = (int)(h * .58f + ((streak * 31u + anomaly_tick * 4u) % (h * 35u / 100u)));
+		int length = 4 + (int)(speed * 22.0f);
+		for (int step = 0; step < length; ++step) {
+			int rx = sx, ry = sy + step * 2;
+			if (rx >= 0 && ry >= 0 && (u32)rx < w && (u32)ry < h) pixels[ry * w + rx] = 0x31556a;
 		}
 	}
 	/* low-poly 3D vehicle: perspective faces, cabin, glass and shadow */
