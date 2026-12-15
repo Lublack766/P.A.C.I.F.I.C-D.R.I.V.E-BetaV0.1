@@ -28,6 +28,11 @@ int main(void)
     VehicleInput input;
     void *host_addr = memalign(1024 * 1024, HOST_SIZE);
 
+    if (!host_addr) {
+        printf("Unable to allocate RSX host memory\n");
+        return 1;
+    }
+
     sysUtilRegisterCallback(SYSUTIL_EVENT_SLOT0, on_exit, NULL);
     init_screen(host_addr, HOST_SIZE);
     setRenderTarget(curr_fb);
@@ -38,7 +43,7 @@ int main(void)
      * Núcleo inicial de la aplicación PS3. Los módulos de vídeo RSX, mando,
      * audio, física y streaming se conectarán aquí sin depender de PC.
      */
-    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV01\n");
+    printf("D.R.I.V.E P.A.C.I.F.I.C BetaV0.14\n");
     printf("PS3 native bootstrap online\n");
 
     while (running) {
@@ -61,6 +66,8 @@ int main(void)
     }
 
     input_shutdown();
+    sysUtilUnregisterCallback(SYSUTIL_EVENT_SLOT0);
+    finish();
 
     return 0;
 }

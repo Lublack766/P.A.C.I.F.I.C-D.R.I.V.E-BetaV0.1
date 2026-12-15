@@ -10,7 +10,7 @@ void game_init(DriveGame *game)
     mission_init(&game->mission);
     camera_init(&game->camera);
     menu_init(&game->menu);
-    update_init(&game->update, 12);
+    update_init(&game->update, 13);
     salvage_init(&game->salvage[0], 120.0f, 8);
     salvage_init(&game->salvage[1], 330.0f, 14);
     salvage_init(&game->salvage[2], 520.0f, 22);
@@ -20,8 +20,10 @@ void game_init(DriveGame *game)
 
 void game_update(DriveGame *game, const VehicleInput *input, float dt)
 {
-    vehicle_update(&game->vehicle, input, dt);
-    anomaly_update(&game->anomaly, game->vehicle.distance, dt);
+    if (game->state.current == STATE_EXPEDITION) {
+        vehicle_update(&game->vehicle, input, dt);
+        anomaly_update(&game->anomaly, game->vehicle.distance, dt);
+    }
     if (game->anomaly.active) {
         vehicle_apply_damage(&game->vehicle, game->anomaly.intensity * dt * 0.012f,
                              game->anomaly.intensity * dt * 0.020f);
