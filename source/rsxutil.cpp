@@ -151,3 +151,63 @@ void flip()
 
 	first_fb = 0;
 }
+
+static inline u32 demo_mix(u32 a, u32 b, u32 t)
+{
+	u32 ar = (a >> 16) & 0xff, ag = (a >> 8) & 0xff, ab = a & 0xff;
+	u32 br = (b >> 16) & 0xff, bg = (b >> 8) & 0xff, bb = b & 0xff;
+	return (((ar * (255 - t) + br * t) / 255) << 16) |
+	       (((ag * (255 - t) + bg * t) / 255) << 8) |
+	       ((ab * (255 - t) + bb * t) / 255);
+}
+
+void rsxDrawDemoFrame(u32 sky_color, u32 road_color)
+{
+	/* CPU-authored back-buffer scene: a safe RSX bring-up image before shaders. */
+	u32 *pixels = color_buffer[curr_fb];
+	u32 w = display_width, h = display_height;
+	u32 horizon = h * 46 / 100;
+	u32 y, x;
+	for (y = 0; y < h; ++y) {
+		u32 t = (y < horizon) ? (y * 255 / (horizon ? horizon : 1)) : 255;
+		u32 row_color = (y < horizon) ? demo_mix(sky_color, 0x18203c, t) : road_color;
+		for (x = 0; x < w; ++x) pixels[y * w + x] = row_color;
+	}
+	/* horizon glow */
+	for (y = horizon > 18 ? horizon - 18 : 0; y < horizon; ++y)
+		for (x = 0; x < w; ++x) pixels[y * w + x] = demo_mix(pixels[y * w + x], 0x2b7ca8, 80);
+	/* road perspective lane */
+	for (y = horizon; y < h; ++y) {
+		u32 depth = y - horizon;
+		u32 half = 20 + depth * w / (h * 2);
+		u32 center = w / 2;
+		for (x = center > half ? center - half : 0; x < center + half && x < w; ++x)
+			pixels[y * w + x] = demo_mix(pixels[y * w + x], 0x0a0d16, 140);
+	}
+	/* road markings */
+	for (y = horizon + 35; y < h; y += 88) {
+		u32 mark = 8 + (y - horizon) / 18;
+		for (u32 yy = y; yy < y + mark && yy < h; ++yy)
+			for (x = w / 2 - mark / 2; x < w / 2 + mark / 2; ++x) pixels[yy * w + x] = 0xb7a06a;
+	}
+	/* anomaly ring */
+	int cx = (int)(w * 72 / 100), cy = (int)(h * 37 / 100), radius = (int)(h * 18 / 100);
+	for (int yy = -radius; yy <= radius; ++yy) for (int xx = -radius; xx <= radius; ++xx) {
+		int d = xx * xx + yy * yy, r2 = radius * radius;
+		if (d > r2 - radius * 3 && d < r2 + radius * 3) {
+			int px = cx + xx, py = cy + yy;
+			if (px >= 0 && py >= 0 && (u32)px < w && (u32)py < h) pixels[py * w + px] = 0x28bce8;
+		}
+	}
+	/* vehicle silhouette */
+	u32 carx = w * 50 / 100, cary = h * 68 / 100, carw = w * 24 / 100, carh = h * 10 / 100;
+	for (y = cary; y < cary + carh && y < h; ++y)
+		for (x = carx - carw / 2; x < carx + carw / 2 && x < w; ++x) if (x < w) pixels[y * w + x] = 0xa7bbc7;
+	for (y = cary - carh * 7 / 10; y < cary + 2 && y < h; ++y)
+		for (x = carx - carw * 3 / 10; x < carx + carw * 3 / 10 && x < w; ++x) if (x < w) pixels[y * w + x] = 0x243746;
+	for (int wheel = -1; wheel <= 1; wheel += 2) {
+		int wx = (int)carx + wheel * (int)(carw * 34 / 100), wy = (int)(cary + carh);
+		for (int yy = -12; yy <= 12; ++yy) for (int xx = -12; xx <= 12; ++xx)
+			if (xx * xx + yy * yy < 144 && wx + xx >= 0 && wy + yy >= 0 && (u32)(wx + xx) < w && (u32)(wy + yy) < h) pixels[(wy + yy) * w + wx + xx] = 0x05070b;
+	}
+}

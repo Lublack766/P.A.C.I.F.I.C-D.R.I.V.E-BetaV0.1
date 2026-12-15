@@ -56,10 +56,7 @@ int main(void)
         }
         state_apply(&game.state);
         game_update(&game, &input, 1.0f / 60.0f);
-        rsxSetClearColor(context, render_clear_color(&game.render_frame));
-        rsxSetClearDepthStencil(context, 0xffff);
-        rsxClearSurface(context, GCM_CLEAR_R | GCM_CLEAR_G | GCM_CLEAR_B |
-                        GCM_CLEAR_A | GCM_CLEAR_Z);
+        rsxDrawDemoFrame(render_clear_color(&game.render_frame), 0x18202c);
         flip();
         sysUtilCheckCallback();
         usleep(16666);
