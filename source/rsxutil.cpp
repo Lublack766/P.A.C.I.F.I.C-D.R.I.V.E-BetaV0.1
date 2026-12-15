@@ -248,6 +248,13 @@ void rsxDrawDemoFrame(u32 sky_color, u32 road_color, u32 game_state, float fuel,
 		for (int yy = -wheel_r; yy <= wheel_r; ++yy) for (int xx = -wheel_r; xx <= wheel_r; ++xx)
 			if (xx * xx + yy * yy < wheel_r * wheel_r && wx + xx >= 0 && wheel_y + yy >= 0 && (u32)(wx + xx) < w && (u32)(wheel_y + yy) < h) pixels[(wheel_y + yy) * w + wx + xx] = 0x05070b;
 	}
+	/* wet asphalt reflection under the vehicle */
+	DemoPoint refl_a = {(int)(w * .37f), (int)(h * .79f)}, refl_b = {(int)(w * .63f), (int)(h * .79f)};
+	demo_quad(pixels, w, h, refl_a, refl_b, (DemoPoint){(int)(w * .58f), (int)(h * .84f)}, (DemoPoint){(int)(w * .42f), (int)(h * .84f)}, 0x263c49);
+	demo_quad(pixels, w, h, (DemoPoint){(int)(w * .42f), (int)(h * .81f)}, (DemoPoint){(int)(w * .58f), (int)(h * .81f)}, (DemoPoint){(int)(w * .55f), (int)(h * .825f)}, (DemoPoint){(int)(w * .45f), (int)(h * .825f)}, 0x365a68);
+	/* anomaly light spill */
+	DemoPoint glow_a = {(int)(w * .69f), (int)(h * .57f)}, glow_b = {(int)(w * .81f), (int)(h * .57f)};
+	demo_quad(pixels, w, h, glow_a, glow_b, (DemoPoint){(int)(w * .78f), (int)(h * .62f)}, (DemoPoint){(int)(w * .72f), (int)(h * .62f)}, 0x1c5268);
 	/* cockpit HUD panels: status, fuel, damage and objective */
 	DemoPoint panel_a = {(int)(w * .055f), (int)(h * .08f)};
 	DemoPoint panel_b = {(int)(w * .30f), (int)(h * .08f)};
